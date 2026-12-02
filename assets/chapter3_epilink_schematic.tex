@@ -1,8 +1,4 @@
 % Chapter 3 version: the two evaluated scenarios (M=0) and empirical-CDF notation.
-% Adapted from epilink/docs/chapter3_epilink_schematic.tex.
-% Build commands
-%   pdflatex -interaction=nonstopmode -halt-on-error -output-directory=docs/ docs/chapter3_epilink_schematic.tex
-%   Render the PDF at 300 dpi to update the companion PNG preview.
 
 \documentclass[tikz,border=2pt]{standalone}
 
@@ -114,7 +110,7 @@
   % --- TRANSMISSION SCENARIOS ---
   \node[scenario box, text width=10.5cm, anchor=north]
     (scenarios_border) at ($(input.south)+(0,-0.55)$) {
-    \boxheader{Evaluated Transmission Scenarios ($\mathcal{S}_\star$, $M=0$)}
+    \boxheader{Evaluated Transmission Scenarios: $\mathcal{S}_\star = \Bigl\{H_{\mathrm{AD}}(0), H_{\mathrm{CA}}(0,0)\Bigr\}$, $H \in \mathcal{S}_\star$, $M=0$}
     \nodepart{second}
     \rule{0pt}{3.15cm}
   };
@@ -161,8 +157,8 @@
   \node[temporal box, text width=5.75cm, anchor=north] (t_draws) at ($(split)+(-3.25,-0.45)$) {
     \boxheader{Monte Carlo Time Draws}
     \nodepart{second}
-    AD: $T_s=\tau_{\mathrm{gen}}+\tau_{\mathrm{obs},j}-\tau_{\mathrm{obs},i}$\\[2pt]
-    CA: $T_s=\tau_{\mathrm{gen}}^{(j)}-\tau_{\mathrm{gen}}^{(i)}$\\
+    AD: $T_H=\tau_{\mathrm{gen}}+\tau_{\mathrm{obs},j}-\tau_{\mathrm{obs},i}$\\[2pt]
+    CA: $T_H=\tau_{\mathrm{gen}}^{(j)}-\tau_{\mathrm{gen}}^{(i)}$\\
     \hspace{1.7em}$+\tau_{\mathrm{obs},j}-\tau_{\mathrm{obs},i}$\\[2pt]
     \textit{Signed difference for temporal ordering}
   };
@@ -170,10 +166,10 @@
   \node[genetic box, text width=5.75cm, anchor=north] (g_draws) at ($(split)+(3.25,-0.45)$) {
     \boxheader{Monte Carlo Genetic Draws}
     \nodepart{second}
-    AD: $B_s=\max\{0,T_s\}$\\[2pt]
-    CA: $B_s=\tau_{\mathrm{gen}}^{(i)}+\tau_{\mathrm{gen}}^{(j)}+\tau_{\mathrm{obs},i}+\tau_{\mathrm{obs},j}$\\[2pt]
-    Deterministic: $G_s=\lambda B_s$\\[2pt]
-    Stochastic: $G_s\sim\operatorname{Poisson}(\lambda B_s)$
+    AD: $B_H=\max\{0,T_H\}$\\[2pt]
+    CA: $B_H=\tau_{\mathrm{gen}}^{(i)}+\tau_{\mathrm{gen}}^{(j)}+\tau_{\mathrm{obs},i}+\tau_{\mathrm{obs},j}$\\[2pt]
+    Deterministic: $G_H=\lambda B_H$\\[2pt]
+    Stochastic: $G_H\sim\operatorname{Poisson}(\lambda B_H)$
   };
 
   % Align the compatibility boxes below whichever draw box is taller.
@@ -182,13 +178,13 @@
   \node[neutral box, text width=3.75cm, anchor=north] (t_comp) at ($(compat_level)+(-3.25,0)$) {
     \boxheader{Temporal Compatibility}
     \nodepart{second}
-    $C_{T,s}=1-2|\widehat F_{T,s}(t_{ij})-0.5|$
+    $C_{T,H}=1-2|\widehat F_{T,H}(t_{ij})-0.5|$
   };
 
   \node[neutral box, text width=3.75cm, anchor=north] (g_comp) at ($(compat_level)+(3.25,0)$) {
     \boxheader{Genetic Compatibility}
     \nodepart{second}
-    $C_{G,s}=1-2|\widehat F_{G,s}(g_{ij})-0.5|$
+    $C_{G,H}=1-2|\widehat F_{G,H}(g_{ij})-0.5|$
   };
 
   % Combine both scores before the final downward arrow.
@@ -197,8 +193,8 @@
   \node[final box, text width=4.85cm, anchor=north] (final) at ($(merge)+(0,-0.45)$) {
     \boxheader{Aggregated Compatibility Score}
     \nodepart{second}
-    Scenario: $C_s(i,j)=C_{T,s}\cdot C_{G,s}$ \\
-    Target Set: $C_{\mathcal{S}_\star}(i,j)=\sum_{s\in\mathcal{S}_\star}C_s(i,j)$
+    Scenario: $C_H(i,j)=C_{T,H}\cdot C_{G,H}$ \\
+    Target Set: $C_{\mathcal{S}_\star}(i,j)=\sum_{H\in\mathcal{S}_\star}C_H(i,j)$
   };
 
   % --- CONNECTIONS ---
